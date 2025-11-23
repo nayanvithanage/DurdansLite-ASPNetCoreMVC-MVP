@@ -1,0 +1,35 @@
+@model IEnumerable<DurdansLite.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Appointments";
+}
+
+<h1>Appointments</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Book Appointment</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Doctor)</th>
+            <th>@Html.DisplayNameFor(model => model.Patient)</th>
+            <th>@Html.DisplayNameFor(model => model.AppointmentDate)</th>
+            <th>@Html.DisplayNameFor(model => model.Status)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Doctor.Name)</td>
+            <td>@Html.DisplayFor(modelItem => item.Patient.Name)</td>
+            <td>@Html.DisplayFor(modelItem => item.AppointmentDate)</td>
+            <td>@Html.DisplayFor(modelItem => item.Status)</td>
+            <td>
+                <!-- Actions can be added here -->
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
